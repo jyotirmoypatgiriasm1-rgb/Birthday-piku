@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Anamsikha ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Dancing+Script:wght@500;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:radial-gradient(circle at top,#0b0b1a,#000);
+color:white;
+font-family:'Poppins',sans-serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* fireworks canvas */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+/* gate */
+
+#gateScreen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:'Playfair Display',serif;
+transition:opacity 1s ease;
+position:relative;
+overflow:hidden;
+}
+
+#gateScreen::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:url("gate-bg.jpg") center/cover no-repeat;
+opacity:.5;
+z-index:-1;
+}
+
+.fade-out{opacity:0}
+
+#gateScreen p{
+font-size:1.8em;
+max-width:720px;
+line-height:1.6;
+}
+
+.buttons{margin-top:40px}
+
+#yesBtn,#noBtn{
+padding:12px 35px;
+margin:0 15px;
+font-size:1.1em;
+border:none;
+border-radius:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#d4af37;
+color:#000;
+animation:pulse 1.5s infinite;
+}
+
+#noBtn{background:#444;color:#fff}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+#noMessage{
+display:none;
+margin-top:30px;
+font-size:1.4em;
+}
+
+/* floating gate emojis */
+
+.gate-emoji{
+position:absolute;
+font-size:28px;
+animation:floatGate linear forwards;
+}
+
+@keyframes floatGate{
+from{transform:translateY(100vh)}
+to{transform:translateY(-120vh)}
+}
+
+/* main */
+
+#mainContent{display:none}
+
+section{padding:90px 20px}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:3.6em;
+}
+
+.name{
+background:linear-gradient(120deg,#fff,#d4af37,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.intro{
+font-family:'Playfair Display',serif;
+font-size:1.6em;
+max-width:780px;
+margin:50px auto;
+opacity:.9;
+}
+
+/* cake */
+
+.cake-area{position:relative}
+
+#cake{width:280px}
+
+.cake-name{
+position:absolute;
+top:55%;
+left:50%;
+transform:translate(-50%,-50%);
+font-family:'Dancing Script',cursive;
+font-size:2.3em;
+color:#c89b3c;
+}
+
+/* candles */
+
+.candle{
+width:70px;
+position:absolute;
+top:-60px;
+cursor:pointer;
+}
+
+.candle::after{
+content:"🔥";
+position:absolute;
+top:-25px;
+left:50%;
+transform:translateX(-50%);
+font-size:22px;
+animation:flicker .6s infinite alternate;
+}
+
+.candle.off{opacity:.3}
+.candle.off::after{display:none}
+
+@keyframes flicker{
+0%{transform:translateX(-50%) scale(1)}
+100%{transform:translateX(-50%) scale(1.2)}
+}
+
+/* smoke */
+
+.smoke{
+position:fixed;
+font-size:22px;
+animation:smokeUp 2s forwards;
+}
+
+@keyframes smokeUp{
+0%{opacity:1}
+100%{opacity:0;transform:translateY(-40px)}
+}
+
+/* knife */
+
+#knife{
+width:180px;
+margin-top:40px;
+cursor:pointer;
+transition:transform 1s ease;
+}
+
+.cut{
+animation:cutCake 1s forwards;
+}
+
+@keyframes cutCake{
+0%{transform:rotate(0)}
+50%{transform:rotate(20deg) translateY(20px)}
+100%{transform:rotate(0)}
+}
+
+/* golden name */
+
+#goldName{
+position:fixed;
+top:40%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:70px;
+font-family:'Playfair Display',serif;
+color:#ffd700;
+text-shadow:0 0 20px gold;
+animation:goldAppear 3s forwards;
+}
+
+@keyframes goldAppear{
+0%{opacity:0;transform:translate(-50%,-60%) scale(.5)}
+100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+
+/* letter */
+
+#letter{display:none;max-width:900px;margin:auto;text-align:left}
+
+.story{
+font-family:'Dancing Script',cursive;
+font-size:1.9em;
+line-height:1.9;
+margin:90px 0;
+opacity:0;
+transform:translateY(40px);
+transition:2s;
+}
+
+.story.show{opacity:1;transform:none}
+
+/* hearts */
+
+.heart{
+position:fixed;
+animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+from{bottom:-20px}
+to{bottom:110%}
+}
+
+/* gallery */
+
+#gallery{display:none}
+
+.gallery-grid{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.gallery-item{
+max-width:540px;
+margin:35px;
+text-align:center;
+cursor:pointer;
+}
+
+.gallery-item img{
+width:100%;
+border-radius:22px;
+box-shadow:0 20px 45px rgba(0,0,0,.8);
+}
+
+.gallery-item::after{
+content:"Every moment with you becomes a memory I never want to lose 🤍";
+display:block;
+margin-top:14px;
+font-family:'Playfair Display',serif;
+font-size:1.25em;
+}
+
+/* fullscreen viewer */
+
+#photoViewer{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#photoViewer img{
+max-width:90%;
+max-height:90%;
+border-radius:18px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div id="gateScreen">
+<p>
+Hey Baba , tell me one thing….<br>
+Toi muk bhaaaal pao ne napaooo koo
+</p>
+
+<div class="buttons">
+<button id="yesBtn" onclick="chooseYes()">YES</button>
+<button id="noBtn" onclick="chooseNo()">NO</button>
+</div>
+
+<div id="noMessage">
+Ses ses ses no choose korileeeee…..<br>
+Kintu ki labh Yes choose koriboi lagibo hehe 😌
+</div>
+</div>
+
+<div id="mainContent">
+
+<section>
+<h1>Happy Birthday <span class="name">Anamsikha</span></h1>
+
+<div class="intro">
+“Some people don’t just enter your life…  
+they quietly become a part of your soul.”
+</div>
+
+<div class="intro">
+“Today isn’t just your birthday —  
+it’s the day the world became more beautiful.”
+</div>
+</section>
+
+<section class="cake-area" id="cakeSection">
+<img src="cake.png" id="cake">
+<div class="cake-name">Anamsikha</div>
+
+<img src="candle.jpg" class="candle" style="left:calc(50% - 90px)">
+<img src="candle.jpg" class="candle" style="left:calc(50% - 15px)">
+<img src="candle.jpg" class="candle" style="left:calc(50% + 60px)">
+
+<br><br>
+<img src="knife.webp" id="knife">
+
+<p style="opacity:.8;margin-top:20px">
+Blow the candles ✨ then cut the cake 🎂
+</p>
+</section>
+
+<section id="letter">
+<p class="story">Happy Birthday, my Piku 🤍</p>
+<p class="story">You have a way of turning ordinary moments into memories I never want to forget.</p>
+<p class="story">Your smile feels like peace, and your presence feels like home.</p>
+<p class="story">Every year you grow more beautiful — not just in looks, but in heart.</p>
+<p class="story">May this year give you reasons to smile even brighter.</p>
+<p class="story">You are deeply loved — today, tomorrow, always.</p>
+</section>
+
+<section id="gallery">
+<h2 style="font-family:'Playfair Display',serif;font-size:2.5em;margin-bottom:50px">
+Our Memories 🤍
+</h2>
+
+<div class="gallery-grid">
+<div class="gallery-item"><img src="photo1.jpg"></div>
+<div class="gallery-item"><img src="photo2.jpg"></div>
+<div class="gallery-item"><img src="photo3.jpg"></div>
+<div class="gallery-item"><img src="photo4.jpg"></div>
+<div class="gallery-item"><img src="photo5.jpg"></div>
+<div class="gallery-item"><img src="photo6.jpg"></div>
+<div class="gallery-item"><img src="photo7.jpg"></div>
+<div class="gallery-item"><img src="photo8.jpg"></div>
+</div>
+</section>
+
+</div>
+
+<script>
+
+/* floating emojis */
+
+let gateScreen=document.getElementById("gateScreen");
+
+const emojis=["❤️","💛","💖","💘","💞","💕"];
+
+for(let i=0;i<80;i++){
+setTimeout(()=>{
+let e=document.createElement("div");
+e.className="gate-emoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*6+6)+"s";
+gateScreen.appendChild(e);
+setTimeout(()=>e.remove(),12000);
+},i*300);
+}
+
+/* fireworks */
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+
+function launchFireworks(){
+for(let i=0;i<80;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height/2,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)*6,
+life:100
+});
+}
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.life--;
+
+ctx.fillStyle="gold";
+ctx.fillRect(p.x,p.y,3,3);
+
+if(p.life<=0)particles.splice(i,1);
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+/* buttons */
+
+let noCount=0;
+
+function chooseNo(){
+noCount++;
+noMessage.style.display="block";
+setTimeout(()=>noMessage.style.display="none",3000);
+yesBtn.style.transform=`scale(${1+noCount*0.08})`;
+}
+
+function chooseYes(){
+
+launchFireworks();
+
+setTimeout(()=>{
+gateScreen.classList.add("fade-out");
+
+setTimeout(()=>{
+gateScreen.style.display="none";
+mainContent.style.display="block";
+activateBirthday();
+},1000);
+
+},1500);
+
+}
+
+/* birthday logic */
+
+function activateBirthday(){
+
+let candles=document.querySelectorAll('.candle');
+let knife=document.getElementById("knife");
+let blown=0;
+
+candles.forEach(c=>{
+c.addEventListener("click",function(){
+
+if(c.classList.contains("off")) return;
+
+c.classList.add("off");
+blown++;
+
+let rect=c.getBoundingClientRect();
+
+let smoke=document.createElement("div");
+smoke.className="smoke";
+smoke.innerHTML="💨";
+
+smoke.style.left=(rect.left+rect.width/2)+"px";
+smoke.style.top=(rect.top)+"px";
+
+document.body.appendChild(smoke);
+
+setTimeout(()=>smoke.remove(),2000);
+
+});
+});
+
+knife.onclick=()=>{
+
+knife.classList.add("cut");
+
+let name=document.createElement("div");
+name.id="goldName";
+name.innerText="ANAMSIKHA";
+document.body.appendChild(name);
+
+setTimeout(()=>name.remove(),4000);
+
+setTimeout(()=>{
+if(blown===candles.length){
+cakeSection.style.display="none";
+letter.style.display="block";
+revealStory();
+startHearts();
+}else{
+alert("Blow all candles first ✨");
+}
+knife.classList.remove("cut");
+},900);
+
+};
+
+}
+
+function revealStory(){
+document.querySelectorAll(".story").forEach((el,i)=>{
+setTimeout(()=>el.classList.add("show"),i*600);
+});
+}
+
+function startHearts(){
+
+const hearts=["🩷","💜","💙","💚","💛","🧡","🤍"];
+
+for(let i=0;i<700;i++){
+setTimeout(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*12+18)+"px";
+h.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},i*10);
+}
+
+setTimeout(()=>gallery.style.display="block",5000);
+
+}
+
+/* fullscreen gallery */
+
+let viewer=document.createElement("div");
+viewer.id="photoViewer";
+
+let viewerImg=document.createElement("img");
+
+viewer.appendChild(viewerImg);
+document.body.appendChild(viewer);
+
+document.querySelectorAll(".gallery-item img").forEach(img=>{
+img.addEventListener("click",function(){
+viewer.style.display="flex";
+viewerImg.src=this.src;
+});
+});
+
+viewer.addEventListener("click",function(){
+viewer.style.display="none";
+});
+
+</script>
+
+</body>
+</html>
